@@ -13,7 +13,7 @@ namespace LogicLayer
     {
        
         public string AttandanceStudentID { get; set; }
-        public string AttandanceSubjectID { get; set; }
+        public string AttandanceCourseId { get; set; }
         public DateTime AttandanceDate { get; set; }
 
         public bool Present { get; set; }
@@ -95,7 +95,7 @@ namespace LogicLayer
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@StudentId", Convert.ToInt32( AttandanceStudentID));
-                    cmd.Parameters.AddWithValue("@SubjectId", Convert.ToInt32( AttandanceSubjectID));
+                    cmd.Parameters.AddWithValue("@CourseId", Convert.ToInt32( AttandanceCourseId));
                     cmd.Parameters.AddWithValue("@AttendanceDate", AttandanceDate);
                     cmd.Parameters.AddWithValue("@Status", Present);
 

@@ -41,10 +41,8 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.dtpAttandanceDate = new System.Windows.Forms.DateTimePicker();
             this.cmbBatch = new System.Windows.Forms.ComboBox();
-            this.cmbAttendanceSubject = new System.Windows.Forms.ComboBox();
             this.cmbAttendanceCourse = new System.Windows.Forms.ComboBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
@@ -122,9 +120,9 @@
             this.colStudentID,
             this.colStudentname,
             this.colPresent});
-            this.dgvAttendance.Location = new System.Drawing.Point(24, 262);
+            this.dgvAttendance.Location = new System.Drawing.Point(24, 200);
             this.dgvAttendance.Name = "dgvAttendance";
-            this.dgvAttendance.Size = new System.Drawing.Size(1003, 366);
+            this.dgvAttendance.Size = new System.Drawing.Size(1003, 428);
             this.dgvAttendance.TabIndex = 6;
             // 
             // colStudentID
@@ -150,15 +148,13 @@
             this.panel2.BackColor = System.Drawing.Color.WhiteSmoke;
             this.panel2.Controls.Add(this.dtpAttandanceDate);
             this.panel2.Controls.Add(this.cmbBatch);
-            this.panel2.Controls.Add(this.cmbAttendanceSubject);
             this.panel2.Controls.Add(this.cmbAttendanceCourse);
             this.panel2.Controls.Add(this.label5);
-            this.panel2.Controls.Add(this.label4);
             this.panel2.Controls.Add(this.label6);
             this.panel2.Controls.Add(this.label3);
             this.panel2.Location = new System.Drawing.Point(24, 60);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1003, 181);
+            this.panel2.Size = new System.Drawing.Size(1003, 122);
             this.panel2.TabIndex = 5;
             // 
             // dtpAttandanceDate
@@ -171,26 +167,16 @@
             // cmbBatch
             // 
             this.cmbBatch.FormattingEnabled = true;
-            this.cmbBatch.Location = new System.Drawing.Point(183, 87);
+            this.cmbBatch.Location = new System.Drawing.Point(181, 35);
             this.cmbBatch.Name = "cmbBatch";
             this.cmbBatch.Size = new System.Drawing.Size(194, 21);
             this.cmbBatch.TabIndex = 3;
             this.cmbBatch.Text = "Select Batch or Year";
             // 
-            // cmbAttendanceSubject
-            // 
-            this.cmbAttendanceSubject.FormattingEnabled = true;
-            this.cmbAttendanceSubject.Location = new System.Drawing.Point(181, 132);
-            this.cmbAttendanceSubject.Name = "cmbAttendanceSubject";
-            this.cmbAttendanceSubject.Size = new System.Drawing.Size(194, 21);
-            this.cmbAttendanceSubject.TabIndex = 3;
-            this.cmbAttendanceSubject.Text = "Select Subect";
-            this.cmbAttendanceSubject.SelectedIndexChanged += new System.EventHandler(this.cmbAttendanceSubject_SelectedIndexChanged);
-            // 
             // cmbAttendanceCourse
             // 
             this.cmbAttendanceCourse.FormattingEnabled = true;
-            this.cmbAttendanceCourse.Location = new System.Drawing.Point(183, 41);
+            this.cmbAttendanceCourse.Location = new System.Drawing.Point(183, 77);
             this.cmbAttendanceCourse.Name = "cmbAttendanceCourse";
             this.cmbAttendanceCourse.Size = new System.Drawing.Size(194, 21);
             this.cmbAttendanceCourse.TabIndex = 3;
@@ -201,21 +187,11 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
-            this.label5.Location = new System.Drawing.Point(19, 87);
+            this.label5.Location = new System.Drawing.Point(17, 35);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(133, 24);
             this.label5.TabIndex = 1;
             this.label5.Text = "Batch or Year :";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
-            this.label4.Location = new System.Drawing.Point(17, 132);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(83, 24);
-            this.label4.TabIndex = 1;
-            this.label4.Text = "Subject :";
             // 
             // label6
             // 
@@ -231,7 +207,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F);
-            this.label3.Location = new System.Drawing.Point(19, 39);
+            this.label3.Location = new System.Drawing.Point(69, 74);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(81, 24);
             this.label3.TabIndex = 1;
@@ -277,9 +253,7 @@
         private System.Windows.Forms.DataGridViewCheckBoxColumn colPresent;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.DateTimePicker dtpAttandanceDate;
-        private System.Windows.Forms.ComboBox cmbAttendanceSubject;
         private System.Windows.Forms.ComboBox cmbAttendanceCourse;
-        private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.ComboBox cmbBatch;

@@ -63,6 +63,7 @@
             this.lblTo = new System.Windows.Forms.Label();
             this.tblCourseTableAdapter = new CollageManagementApplication.dbCollageManagementSyatemDataSetTableAdapters.tblCourseTableAdapter();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -414,12 +415,24 @@
             this.pictureBox1.TabIndex = 13;
             this.pictureBox1.TabStop = false;
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            this.label2.ForeColor = System.Drawing.Color.Red;
+            this.label2.Location = new System.Drawing.Point(13, 621);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(246, 17);
+            this.label2.TabIndex = 14;
+            this.label2.Text = "*Only Active Students are Listed Here";
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1051, 758);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.lblTo);
             this.Controls.Add(this.lblFrom);
             this.Controls.Add(this.lblCourse);
@@ -494,5 +507,6 @@
         private System.Windows.Forms.BindingSource tblCourseBindingSource;
         private dbCollageManagementSyatemDataSetTableAdapters.tblCourseTableAdapter tblCourseTableAdapter;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Label label2;
     }
 }

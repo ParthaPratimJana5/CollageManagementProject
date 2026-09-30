@@ -60,6 +60,7 @@ namespace LogicLayer
             }
         }
 
+        //Coded By Partha P Jana
         public void GetStudentID()
         {
             string cs = ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString;
@@ -132,6 +133,7 @@ namespace LogicLayer
                 }
             }
         }
+        //Coded By Partha P Jana
         public DataSet SearchStudent()
         {
             string CS = ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString;
@@ -162,7 +164,7 @@ namespace LogicLayer
                 connection.Close();
             }
         }
-
+        //Coded By Partha P Jana
         public List<string> SearchStudentBesicInfo(string Name)
         {
             string CS = ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString;
@@ -213,6 +215,7 @@ namespace LogicLayer
             }
         }
 
+        //Coded By Partha P Jana
         public void UpdateStudent()
 
         {
@@ -255,7 +258,7 @@ namespace LogicLayer
                 }
             }
         }
-
+        //Coded By Partha P Jana
         public void GetFullStudentInfo()
         {
             string CS = ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString;
@@ -391,6 +394,7 @@ namespace LogicLayer
             }
         }
 
+        //Coded By Partha P Jana
         public DataTable GetStudentInfoBySearch( string input)
         {
             string cs = ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString;
@@ -432,7 +436,7 @@ namespace LogicLayer
             }
         }
 
-
+        //Coded By Partha P Jana
 
     }
 }

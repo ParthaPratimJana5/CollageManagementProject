@@ -35,8 +35,8 @@ namespace CollageManagementApplication
 
         }
 
-        
 
+        //Coded By Partha P Jana
         private void btnAddCourse_Click(object sender, EventArgs e)
         {
             MainDashboard dashboard = (MainDashboard)this.ParentForm;

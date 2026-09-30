@@ -83,7 +83,7 @@ namespace LogicLayer
                 }
             }
         }
-
+        //Coded By Partha P Jana
 
         public int UpdatePhoto()
         {
@@ -119,6 +119,6 @@ namespace LogicLayer
                 }
             }
         }
-
+        //Coded By Partha P Jana
     }
 }

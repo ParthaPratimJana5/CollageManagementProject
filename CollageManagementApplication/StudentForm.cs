@@ -142,9 +142,9 @@ namespace CollageManagementApplication
 
         }
 
-        
+        //Coded By Partha P Jana
 
-        
+
 
         private void txtSearchBox_TextChanged(object sender, EventArgs e)
         {

@@ -390,10 +390,10 @@ namespace CollageManagementApplication
             //}
 
             // 10. Address
-            if (string.IsNullOrWhiteSpace(txtAddress.Text))
-            {
-                SetValidationError(txtAddress, "Address is required.");
-            }
+            //if (string.IsNullOrWhiteSpace(txtAddress.Text))
+            //{
+            //    SetValidationError(txtAddress, "Address is required.");
+            //}
 
             // 11. Guardian Name
             if (string.IsNullOrWhiteSpace(txtGuardianName.Text))
@@ -420,7 +420,7 @@ namespace CollageManagementApplication
             //}
 
             // 15. Course Dropdown
-            if (cmbCourse.SelectedIndex <= 0 || cmbCourse.Text == "SelectCourse")
+            if (cmbCourse.SelectedIndex <= -1 || cmbCourse.Text == "SelectCourse")
             {
                 SetValidationError(cmbCourse, "Please select a course.");
             }
@@ -446,3 +446,4 @@ namespace CollageManagementApplication
         }
     }
 }
+//Coded By Partha P Jana

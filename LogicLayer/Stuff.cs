@@ -72,6 +72,7 @@ namespace LogicLayer
 
                 }
             }
+            //Code By Partha P Jana
         }
         public int UpdateStaff()
         {
@@ -116,6 +117,7 @@ namespace LogicLayer
                     connection.Close();
                 }
             }
+            //Code By Partha P Jana
         }
         public int InsertStuff()
         {
@@ -164,8 +166,9 @@ namespace LogicLayer
                     connection.Close();
                 }
             }
+            //Coded By Partha P Jana
         }
-        
+
 
         public void GetTotalFaculty()
         {
@@ -275,6 +278,7 @@ namespace LogicLayer
                 connection.Close();
             }
         }
+        //Coded By Partha P Jana
 
 
         public void GetFullStaffInfo()
@@ -331,6 +335,7 @@ namespace LogicLayer
                 
             }
         }
+        //Coded By Partha P Jana
 
         public DataTable GetStaff()
         {
@@ -367,7 +372,7 @@ namespace LogicLayer
         }
 
 
-
+        //Coded By Partha P Jana
         public DataTable GetAllStaffStatus()
         {
             string CS = ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString;
@@ -432,7 +437,7 @@ namespace LogicLayer
             }
         }
 
-
+        //Coded By Partha P Jana
     }
 
 }

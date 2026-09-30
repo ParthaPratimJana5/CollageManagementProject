@@ -97,7 +97,7 @@ namespace CollageManagementApplication
         }
 
 
-
+        //Coded By Partha P Jana
         public void AddSubject()
         {
             Subject subject = new Subject();

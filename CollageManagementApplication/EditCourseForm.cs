@@ -199,7 +199,7 @@ namespace CollageManagementApplication
                 txtDepartment.Text= cmbDepartmentEdit.Text;
             }
         }
-
+        //Coded By Partha P Jana
         private void cmbCourse_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbCourse.SelectedIndex == -1 || cmbCourse.SelectedValue == null)

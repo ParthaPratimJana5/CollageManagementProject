@@ -361,13 +361,13 @@ namespace CollageManagementApplication
             //}
 
             // 5. Designation Dropdown
-            if (ComboBoxDesignation.SelectedIndex <= 0 || ComboBoxDesignation.Text.ToLower().Contains("select"))
+            if (ComboBoxDesignation.SelectedIndex <= -1 || ComboBoxDesignation.Text.ToLower().Contains("select"))
             {
                 SetValidationError(ComboBoxDesignation, "Please select a designation.");
             }
 
             // 6. Department Dropdown
-            if (comboBoxDepartment.SelectedIndex <= 0 || comboBoxDepartment.Text.ToLower().Contains("select"))
+            if (comboBoxDepartment.SelectedIndex <= -1 || comboBoxDepartment.Text.ToLower().Contains("select"))
             {
                 SetValidationError(comboBoxDepartment, "Please select a department.");
             }
@@ -515,3 +515,5 @@ namespace CollageManagementApplication
         }
     }
 }
+
+//Coded By Partha P Jana

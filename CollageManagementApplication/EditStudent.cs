@@ -280,7 +280,7 @@ namespace CollageManagementApplication
             }
 
             // 4. Blood Group Dropdown
-            if (cmbBloodgroup.SelectedIndex <= 0 || cmbBloodgroup.Text == "Select Blood Group")
+            if (cmbBloodgroup.SelectedIndex <= 1 || cmbBloodgroup.Text == "Select Blood Group")
             {
                 SetValidationError(cmbBloodgroup, "Please select a valid blood group.");
             }
@@ -330,12 +330,12 @@ namespace CollageManagementApplication
             //{
             //    SetValidationError(txtPostOffice, "Post Office is required.");
             //}
-
-            // 10. Address
-            if (string.IsNullOrWhiteSpace(txtAddress.Text))
-            {
-                SetValidationError(txtAddress, "Address is required.");
-            }
+            //Coded By Partha P Jana
+            //// 10. Address
+            //if (string.IsNullOrWhiteSpace(txtAddress.Text))
+            //{
+            //    SetValidationError(txtAddress, "Address is required.");
+            //}
 
             // 11. Guardian Name
             if (string.IsNullOrWhiteSpace(txtGuardianName.Text))

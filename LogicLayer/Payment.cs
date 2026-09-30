@@ -22,6 +22,7 @@ namespace LogicLayer
 
 
 
+        //Coded By Partha P Jana
         public DataTable getPaymentMode()
         {
             string cs = ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString;
@@ -100,7 +101,7 @@ namespace LogicLayer
                 }
             }
         }
-
+        //Coded By Partha P Jana
 
         public int MakePayment()
         {
@@ -142,7 +143,7 @@ namespace LogicLayer
             }
         }
 
-
+        //Coded By Partha P Jana
 
         public DataTable GetStudentBesicPaymentInfo(int studentID)
         {
@@ -184,6 +185,7 @@ namespace LogicLayer
                 }
             }
         }
+        //Coded By Partha P Jana
 
         public DataTable GetStudentPaymentHistory(int studentID)
         { 
@@ -227,7 +229,7 @@ namespace LogicLayer
             }
         }
 
-
+        //Coded By Partha P Jana
         public string AddPaymentPurpose(string paymentPurpose)
         {
             string cs = ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString;
@@ -258,7 +260,7 @@ namespace LogicLayer
                 }
             }
         }
-
+        //Coded By Partha P Jana
 
         public string AddPaymentType(string payType)
         {
@@ -290,7 +292,7 @@ namespace LogicLayer
                 }
             }
         }
-
+        //Coded By Partha P Jana
 
     }
 

@@ -60,7 +60,8 @@ namespace LogicLayer
             }
         }
 
-       public string GetGenderID(string gend)
+        //Coded By Partha P Jana
+        public string GetGenderID(string gend)
         {
             
             string cs = ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString;
@@ -94,6 +95,7 @@ namespace LogicLayer
             }        
         }
     }
+    //Coded By Partha P Jana
 
 
 }

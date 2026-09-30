@@ -118,7 +118,7 @@ namespace CollageManagementApplication
 
 
 
-
+        //Coded By Partha P Jana
         private void btnAddStudent_Click(object sender, EventArgs e)
         {
             //AddStudentForm std = new AddStudentForm();

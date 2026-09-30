@@ -121,6 +121,7 @@ namespace CollageManagementApplication
             cmbAttendanceCourse.DisplayMember = "CourseName";
             cmbAttendanceCourse.ValueMember = "CourseId";
             cmbAttendanceCourse.SelectedIndex = -1;
+            cmbAttendanceCourse.Text = "SelectCourse";
             
             LoadBatch();
 
@@ -136,32 +137,13 @@ namespace CollageManagementApplication
         }
         private void cmbAttendanceCourse_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbAttendanceCourse.SelectedIndex == -1 || cmbAttendanceCourse.SelectedValue == null)
-                return;
-            LoadSubject();
-
-        }
-
-        public void LoadSubject()
-        {
-            Student student = new Student();
             
 
-            student.CourseId = cmbAttendanceCourse.SelectedValue.ToString();
-            DataTable dt = student.GetSubectsbyCourseId();
-            cmbAttendanceSubject.DataSource = dt;
-            cmbAttendanceSubject.DisplayMember = "SubjectName";
-            cmbAttendanceSubject.ValueMember = "SubjectId";
-            cmbAttendanceSubject.SelectedIndex = -1;
-        }
-
-        private void cmbAttendanceSubject_SelectedIndexChanged(object sender, EventArgs e)
-        {
             dgvAttendance.Rows.Clear();
-            if (cmbAttendanceSubject.SelectedIndex==-1 || cmbAttendanceSubject.SelectedValue == null )
+            if (cmbAttendanceCourse.SelectedIndex == -1 || cmbAttendanceCourse.SelectedValue == null)
                 return;
-            Student student= new Student();
-            DataTable dt= student.LoadStudents( cmbAttendanceCourse.SelectedValue.ToString(), cmbBatch.Text.ToString());
+            Student student = new Student();
+            DataTable dt = student.LoadStudents(cmbAttendanceCourse.SelectedValue.ToString(), cmbBatch.Text.ToString());
             dgvAttendance.Rows.Clear();
             foreach (DataRow row in dt.Rows)
             {
@@ -171,7 +153,40 @@ namespace CollageManagementApplication
                     false
                 );
             }
+           /* LoadSubject()*/;
+
         }
+
+        //public void LoadSubject()
+        //{
+        //    Student student = new Student();
+            
+
+        //    student.CourseId = cmbAttendanceCourse.SelectedValue.ToString();
+        //    DataTable dt = student.GetSubectsbyCourseId();
+        //    cmbAttendanceSubject.DataSource = dt;
+        //    cmbAttendanceSubject.DisplayMember = "SubjectName";
+        //    cmbAttendanceSubject.ValueMember = "SubjectId";
+        //    cmbAttendanceSubject.SelectedIndex = -1;
+        //}
+
+        //private void cmbAttendanceSubject_SelectedIndexChanged(object sender, EventArgs e)
+        //{
+        //    dgvAttendance.Rows.Clear();
+        //    if (cmbAttendanceSubject.SelectedIndex==-1 || cmbAttendanceSubject.SelectedValue == null )
+        //        return;
+        //    Student student= new Student();
+        //    DataTable dt= student.LoadStudents( cmbAttendanceCourse.SelectedValue.ToString(), cmbBatch.Text.ToString());
+        //    dgvAttendance.Rows.Clear();
+        //    foreach (DataRow row in dt.Rows)
+        //    {
+        //        dgvAttendance.Rows.Add(
+        //            row["StudentId"],
+        //            row["StudentName"],
+        //            false
+        //        );
+        //    }
+        //}
 
         public void MarkAttandance()
         {
@@ -184,12 +199,12 @@ namespace CollageManagementApplication
 
                 Student student = new Student();
                 student.AttandanceStudentID = row.Cells["colStudentID"].Value.ToString();
-                student.AttandanceSubjectID = cmbAttendanceSubject.SelectedValue.ToString();
+                student.AttandanceCourseId = cmbAttendanceCourse.SelectedValue.ToString();
                 student.AttandanceDate = dtpAttandanceDate.Value.Date;
                 student.Present = Convert.ToBoolean(row.Cells["colPresent"].Value);
 
                 message=student.AddAttendance();
-                if (message== "Attendance already marked for this student, subject, and date.")
+                if (message== "Attendance already marked for this student and date.")
                 {
                     AlreadyExist++;
                     break;
@@ -232,7 +247,7 @@ namespace CollageManagementApplication
         {
             cmbAttendanceCourse.SelectedIndex = -1;
 
-            cmbAttendanceSubject.DataSource = null;
+            //cmbAttendanceSubject.DataSource = null;
 
             
 
@@ -244,3 +259,6 @@ namespace CollageManagementApplication
         }
     }
 }
+
+
+//Coded By Partha P Jana

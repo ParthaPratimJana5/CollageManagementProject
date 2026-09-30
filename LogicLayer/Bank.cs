@@ -55,7 +55,7 @@ namespace LogicLayer
                 }
             }
         }
-
+        //Coded By Partha P Jana
         public int UpdateBank()
         {
             string cs = ConfigurationManager.ConnectionStrings["DBCS"].ConnectionString;
@@ -95,3 +95,4 @@ namespace LogicLayer
 
     }
 }
+//Coded By Partha P Jana

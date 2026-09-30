@@ -54,10 +54,11 @@ namespace LogicLayer
                     connection.Close();
                 }
             }
+            //Code By Partha P Jana
         }
 
 
-        
+
 
         public string AddSubject()
         {
@@ -75,6 +76,7 @@ namespace LogicLayer
                 conn.Close();
 
                 return result?.ToString();
+                //Code By Partha P Jana
             }
         }
 
@@ -152,7 +154,7 @@ namespace LogicLayer
             }
         }
 
-
+        //Code By Partha P Jana
 
     }
 }

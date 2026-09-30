@@ -82,7 +82,7 @@ create table tblStaffStatus (
     StatusName varchar(20) not null
 );
 
--- staff Stataus values
+-- staff Preassigned Stataus values
 insert into tblStaffStatus (StatusName) values ('Active');
 insert into tblStaffStatus (StatusName) values ('Inactive');
 insert into tblStaffStatus (StatusName) values ('OnLeave');
@@ -172,10 +172,11 @@ create table tblEnrollment (
 create table tblAttendance (
     AttendanceId int primary key identity(1,1),
     StudentId int not null foreign key references tblStudents(StudentId),
-    SubjectId int not null foreign key references tblSubjects(SubjectId),
+    CourseId int not null foreign key references tblCourse(CourseId),
     AttendanceDate date not null,
     Status varchar(max) not null
 );
+
 
 -- =========================
 -- exam table
@@ -237,7 +238,7 @@ create table tblBloodGroup (
 );
 
 -- =========================
--- Insert common blood groups
+-- Insert preassigned common blood groups
 -- =========================
 insert into tblBloodGroup (BloodGroupName) values ('A+');
 insert into tblBloodGroup (BloodGroupName) values ('A-');
@@ -248,11 +249,6 @@ insert into tblBloodGroup (BloodGroupName) values ('AB-');
 insert into tblBloodGroup (BloodGroupName) values ('O+');
 insert into tblBloodGroup (BloodGroupName) values ('O-');
 
-select * from tblBloodGroup
-
-
-----------------------------------------------
--- Teasting data --
 
 -- =========================
 -- gender
@@ -263,13 +259,9 @@ insert into tblGender (GenderName) values ('Male'), ('Female'), ('Other');
 -- designation
 -- =========================
 insert into tblDesignation (DesignationName) values 
-('Principal'), ('Lecturer'), ('Accountant'), ('Clerk');
+('Principal'), ('Lecturer'), ('Accountant'), ('Clerk'),('Office Staff');
 
--- =========================
--- department
--- =========================
-insert into tblDepartment (DepartmentName) values 
-('Computer Science'), ('Business Administration'), ('English');
+
 
 -- =========================
 -- payment type
@@ -283,250 +275,263 @@ insert into tblPaymentType (PayType) values
 insert into tblPaymentPurpose (PaymentPurpose) values 
 ('Admission Fee'), ('Examination Fee'), ('Library Fee'), ('Hostel Fee');
 
--- =========================
--- bank
--- =========================
-insert into tblBank (BankName, BranchName, IFSC, AccountNumber) values
-('SBI', 'Kolkata Main', 'SBIN0001234', '1234567890'),
-('HDFC Bank', 'Salt Lake', 'HDFC0005678', '9876543210');
 
--- =========================
--- address
--- =========================
-insert into tblAddress (CareOf, Village, Post, Pin, Aadhaar, PhoneNumber) values
-('Mr. Roy', 'Bidhannagar', 'Salt Lake PO', '700064', '123412341234', '9876543210'),
-('Mrs. Das', 'Howrah', 'Howrah PO', '711101', '567856785678', '9123456780');
-
--- =========================
--- photos (dummy binary)
--- =========================
-insert into tblPhotos (Photo) values (0x1234), (0x5678);
-
--- =========================
--- cv (dummy binary)
--- =========================
-insert into tblCV (CV) values (0x1111), (0x2222);
-
--- =========================
--- staff
--- =========================
-insert into tblStaff (StaffName, Email, DateOfJoinning, Salary, BloodGroup, GenderId, DesignationId, BankId, AddressId, DepartmentId, PhotoId, CVId)
-values
-('Dr. S. Mukherjee', 'mukherjee@college.edu', '2020-07-01', 75000, 'A+', 1, 1, 1, 1, 1, 1, 1),
-('Prof. A. Banerjee', 'banerjee@college.edu', '2021-01-15', 50000, 'B+', 2, 2, 2, 2, 2, 2, 2);
-
--- =========================
--- hod
--- =========================
-insert into tblHOD (StaffId, DepartmentId) values (1, 1);
-
--- =========================
--- course
--- =========================
-insert into tblCourse (CourseName, Duration, DepartmentId) values
-('BCA', '3 Years', 1),
-('BBA', '3 Years', 2);
-
--- =========================
--- students
--- =========================
-insert into tblStudents (StudentName, DateOfBirth, GenderId, Email, Phone, AddressId, PhotoId)
-values
-('Rahul Sharma', '2003-05-12', 1, 'rahul@college.edu', '9998887776', 1, 1),
-('Priya Sen', '2004-08-20', 2, 'priya@college.edu', '8887776665', 2, 2);
-
--- =========================
--- subjects
--- =========================
-insert into tblSubjects (SubjectName, CourseId, StaffId) values
-('Database Systems', 1, 2),
-('Business Management', 2, 2);
-
--- =========================
--- enrollment
--- =========================
-insert into tblEnrollment (StudentId, CourseId, AdmissionDate) values
-(1, 1, '2022-07-01'),
-(2, 2, '2022-07-01');
-
--- =========================
--- attendance
--- =========================
-insert into tblAttendance (StudentId, SubjectId, AttendanceDate, Status) values
-(1, 1, '2023-01-10', 'Present'),
-(2, 2, '2023-01-10', 'Absent');
-
--- =========================
--- exam
--- =========================
-insert into tblExam (ExamDate, SubjectId, TotalMarks) values
-('2023-03-15', 1, 100),
-('2023-03-16', 2, 100);
-
--- =========================
--- result
--- =========================
-insert into tblResult (StudentId, ExamId, MarksObtained, Grade) values
-(1, 1, 85, 'A'),
-(2, 2, 70, 'B');
-
--- =========================
--- payment
--- =========================
-insert into tblPayment (StudentId, PayTypeId, Amount, PaymentPurposeId, DateOfPayment, Description) values
-(1, 2, 15000, 1, '2022-07-02', 'Admission Fee paid via UPI'),
-(2, 1, 500, 2, '2023-03-10', 'Exam Fee paid in cash');
-
--
-
--- ========================================================================================================
--- testing tables
--- ========================================================================================================
-
--- lookup tables
-select * from tblGender;
-select * from tblDesignation;
-select * from tblDepartment;
-select * from tblAddress;
-select * from tblBank;
-select * from tblPhotos;
-select * from tblCV;
-
--- staff and related
-select * from tblStaff;
-select * from tblHOD;
-
--- academic structure
-select * from tblCourse;
-select * from tblStudents;
-select * from tblSubjects;
-select * from tblEnrollment;
-select * from tblAttendance;
-select * from tblExam;
-select * from tblResult;
-
--- payments
-select * from tblPaymentPurpose;
-select * from tblPaymentType;
-select * from tblPayment;
+------------------------------------------------
+---- Teasting data --
 
 
--- ========================================================================================================
--- testing with joinnings
--- ========================================================================================================
 
--- list students with their course and department
-select s.StudentName, c.CourseName, d.DepartmentName
-from tblStudents s
-join tblEnrollment e on s.StudentId = e.StudentId
-join tblCourse c on e.CourseId = c.CourseId
-join tblDepartment d on c.DepartmentId = d.DepartmentId;
+---- =========================
+---- bank
+---- =========================
+--insert into tblBank (BankName, BranchName, IFSC, AccountNumber) values
+--('SBI', 'Kolkata Main', 'SBIN0001234', '1234567890'),
+--('HDFC Bank', 'Salt Lake', 'HDFC0005678', '9876543210');
 
--- list staff with designation and department
-select st.StaffName, dg.DesignationName, dp.DepartmentName
-from tblStaff st
-join tblDesignation dg on st.DesignationId = dg.DesignationId
-join tblDepartment dp on st.DepartmentId = dp.DepartmentId;
-
--- list payments with student and purpose
-select p.PaymentId, s.StudentName, pt.PayType, pp.PaymentPurpose, p.Amount, p.DateOfPayment
-from tblPayment p
-join tblStudents s on p.StudentId = s.StudentId
-join tblPaymentType pt on p.PayTypeId = pt.PayTypeId
-join tblPaymentPurpose pp on p.PaymentPurposeId = pp.PaymentPurposeId;
-
---Student Full Profile (with course, department, address, gender, photo)
-
-select 
-    s.StudentId,
-    s.StudentName,
-    g.GenderName,
-    a.Village,
-    a.Post,
-    a.Pin,
-    c.CourseName,
-    d.DepartmentName,
-    p.PhotoId
-from tblStudents s
-join tblGender g on s.GenderId = g.GenderId
-join tblAddress a on s.AddressId = a.AddressId
-join tblEnrollment e on s.StudentId = e.StudentId
-join tblCourse c on e.CourseId = c.CourseId
-join tblDepartment d on c.DepartmentId = d.DepartmentId
-join tblPhotos p on s.PhotoId = p.PhotoId;
-
--- Staff Full Profile (with designation, department, bank, address, photo, CV)
-
-select 
-    st.StaffId,
-    st.StaffName,
-    st.Email,
-    st.DateOfJoinning,
-    st.Salary,
-    g.GenderName,
-    dg.DesignationName,
-    dp.DepartmentName,
-    b.BankName,
-    b.BranchName,
-    a.Village,
-    a.Post,
-    ph.PhotoId,
-    cv.CVId
-from tblStaff st
-join tblGender g on st.GenderId = g.GenderId
-join tblDesignation dg on st.DesignationId = dg.DesignationId
-join tblDepartment dp on st.DepartmentId = dp.DepartmentId
-join tblBank b on st.BankId = b.BankId
-join tblAddress a on st.AddressId = a.AddressId
-join tblPhotos ph on st.PhotoId = ph.PhotoId
-join tblCV cv on st.CVId = cv.CVId;
+---- =========================
+---- department
+---- =========================
+--insert into tblDepartment (DepartmentName) values 
+--('Computer Science'), ('Business Administration'), ('English');
 
 
---Student Exam Results (with subject, course, department)
+---- =========================
+---- address
+---- =========================
+--insert into tblAddress (CareOf, Village, Post, Pin, Aadhaar, PhoneNumber) values
+--('Mr. Roy', 'Bidhannagar', 'Salt Lake PO', '700064', '123412341234', '9876543210'),
+--('Mrs. Das', 'Howrah', 'Howrah PO', '711101', '567856785678', '9123456780');
 
-select 
-    s.StudentName,
-    c.CourseName,
-    d.DepartmentName,
-    sub.SubjectName,
-    e.ExamDate,
-    r.MarksObtained,
-    r.Grade
-from tblResult r
-join tblStudents s on r.StudentId = s.StudentId
-join tblExam e on r.ExamId = e.ExamId
-join tblSubjects sub on e.SubjectId = sub.SubjectId
-join tblCourse c on sub.CourseId = c.CourseId
-join tblDepartment d on c.DepartmentId = d.DepartmentId;
+---- =========================
+---- photos (dummy binary)
+---- =========================
+--insert into tblPhotos (Photo) values (0x1234), (0x5678);
 
--- Student Payments (with purpose and type)
-select 
-    s.StudentName,
-    pt.PayType,
-    pp.PaymentPurpose,
-    p.Amount,
-    p.DateOfPayment,
-    p.Description
-from tblPayment p
-join tblStudents s on p.StudentId = s.StudentId
-join tblPaymentType pt on p.PayTypeId = pt.PayTypeId
-join tblPaymentPurpose pp on p.PaymentPurposeId = pp.PaymentPurposeId;
+---- =========================
+---- cv (dummy binary)
+---- =========================
+--insert into tblCV (CV) values (0x1111), (0x2222);
+
+---- =========================
+---- staff
+---- =========================
+--insert into tblStaff (StaffName, Email, DateOfJoinning, Salary, BloodGroup, GenderId, DesignationId, BankId, AddressId, DepartmentId, PhotoId, CVId)
+--values
+--('Dr. S. Mukherjee', 'mukherjee@college.edu', '2020-07-01', 75000, 'A+', 1, 1, 1, 1, 1, 1, 1),
+--('Prof. A. Banerjee', 'banerjee@college.edu', '2021-01-15', 50000, 'B+', 2, 2, 2, 2, 2, 2, 2);
+
+---- =========================
+---- hod
+---- =========================
+--insert into tblHOD (StaffId, DepartmentId) values (1, 1);
+
+---- =========================
+---- course
+---- =========================
+--insert into tblCourse (CourseName, Duration, DepartmentId) values
+--('BCA', '3 Years', 1),
+--('BBA', '3 Years', 2);
+
+---- =========================
+---- students
+---- =========================
+--insert into tblStudents (StudentName, DateOfBirth, GenderId, Email, Phone, AddressId, PhotoId)
+--values
+--('Rahul Sharma', '2003-05-12', 1, 'rahul@college.edu', '9998887776', 1, 1),
+--('Priya Sen', '2004-08-20', 2, 'priya@college.edu', '8887776665', 2, 2);
+
+---- =========================
+---- subjects
+---- =========================
+--insert into tblSubjects (SubjectName, CourseId, StaffId) values
+--('Database Systems', 1, 2),
+--('Business Management', 2, 2);
+
+---- =========================
+---- enrollment
+---- =========================
+--insert into tblEnrollment (StudentId, CourseId, AdmissionDate) values
+--(1, 1, '2022-07-01'),
+--(2, 2, '2022-07-01');
+
+---- =========================
+---- attendance
+---- =========================
+--insert into tblAttendance (StudentId, SubjectId, AttendanceDate, Status) values
+--(1, 1, '2023-01-10', 'Present'),
+--(2, 2, '2023-01-10', 'Absent');
+
+---- =========================
+---- exam
+---- =========================
+--insert into tblExam (ExamDate, SubjectId, TotalMarks) values
+--('2023-03-15', 1, 100),
+--('2023-03-16', 2, 100);
+
+---- =========================
+---- result
+---- =========================
+--insert into tblResult (StudentId, ExamId, MarksObtained, Grade) values
+--(1, 1, 85, 'A'),
+--(2, 2, 70, 'B');
+
+---- =========================
+---- payment
+---- =========================
+--insert into tblPayment (StudentId, PayTypeId, Amount, PaymentPurposeId, DateOfPayment, Description) values
+--(1, 2, 15000, 1, '2022-07-02', 'Admission Fee paid via UPI'),
+--(2, 1, 500, 2, '2023-03-10', 'Exam Fee paid in cash');
+
+---
+
+---- ========================================================================================================
+---- testing tables
+---- ========================================================================================================
+
+---- lookup tables
+--select * from tblGender;
+--select * from tblDesignation;
+--select * from tblDepartment;
+--select * from tblAddress;
+--select * from tblBank;
+--select * from tblPhotos;
+--select * from tblCV;
+
+---- staff and related
+--select * from tblStaff;
+--select * from tblHOD;
+
+---- academic structure
+--select * from tblCourse;
+--select * from tblStudents;
+--select * from tblSubjects;
+--select * from tblEnrollment;
+--select * from tblAttendance;
+--select * from tblExam;
+--select * from tblResult;
+
+---- payments
+--select * from tblPaymentPurpose;
+--select * from tblPaymentType;
+--select * from tblPayment;
 
 
--- Attendance Report (student, subject, course, department)
+---- ========================================================================================================
+---- testing with joinnings
+---- ========================================================================================================
 
-select 
-    s.StudentName,
-    sub.SubjectName,
-    c.CourseName,
-    d.DepartmentName,
-    a.AttendanceDate,
-    a.Status
-from tblAttendance a
-join tblStudents s on a.StudentId = s.StudentId
-join tblSubjects sub on a.SubjectId = sub.SubjectId
-join tblCourse c on sub.CourseId = c.CourseId
-join tblDepartment d on c.DepartmentId = d.DepartmentId;
+---- list students with their course and department
+--select s.StudentName, c.CourseName, d.DepartmentName
+--from tblStudents s
+--join tblEnrollment e on s.StudentId = e.StudentId
+--join tblCourse c on e.CourseId = c.CourseId
+--join tblDepartment d on c.DepartmentId = d.DepartmentId;
+
+---- list staff with designation and department
+--select st.StaffName, dg.DesignationName, dp.DepartmentName
+--from tblStaff st
+--join tblDesignation dg on st.DesignationId = dg.DesignationId
+--join tblDepartment dp on st.DepartmentId = dp.DepartmentId;
+
+---- list payments with student and purpose
+--select p.PaymentId, s.StudentName, pt.PayType, pp.PaymentPurpose, p.Amount, p.DateOfPayment
+--from tblPayment p
+--join tblStudents s on p.StudentId = s.StudentId
+--join tblPaymentType pt on p.PayTypeId = pt.PayTypeId
+--join tblPaymentPurpose pp on p.PaymentPurposeId = pp.PaymentPurposeId;
+
+----Student Full Profile (with course, department, address, gender, photo)
+
+--select 
+--    s.StudentId,
+--    s.StudentName,
+--    g.GenderName,
+--    a.Village,
+--    a.Post,
+--    a.Pin,
+--    c.CourseName,
+--    d.DepartmentName,
+--    p.PhotoId
+--from tblStudents s
+--join tblGender g on s.GenderId = g.GenderId
+--join tblAddress a on s.AddressId = a.AddressId
+--join tblEnrollment e on s.StudentId = e.StudentId
+--join tblCourse c on e.CourseId = c.CourseId
+--join tblDepartment d on c.DepartmentId = d.DepartmentId
+--join tblPhotos p on s.PhotoId = p.PhotoId;
+
+---- Staff Full Profile (with designation, department, bank, address, photo, CV)
+
+--select 
+--    st.StaffId,
+--    st.StaffName,
+--    st.Email,
+--    st.DateOfJoinning,
+--    st.Salary,
+--    g.GenderName,
+--    dg.DesignationName,
+--    dp.DepartmentName,
+--    b.BankName,
+--    b.BranchName,
+--    a.Village,
+--    a.Post,
+--    ph.PhotoId,
+--    cv.CVId
+--from tblStaff st
+--join tblGender g on st.GenderId = g.GenderId
+--join tblDesignation dg on st.DesignationId = dg.DesignationId
+--join tblDepartment dp on st.DepartmentId = dp.DepartmentId
+--join tblBank b on st.BankId = b.BankId
+--join tblAddress a on st.AddressId = a.AddressId
+--join tblPhotos ph on st.PhotoId = ph.PhotoId
+--join tblCV cv on st.CVId = cv.CVId;
+
+
+----Student Exam Results (with subject, course, department)
+
+--select 
+--    s.StudentName,
+--    c.CourseName,
+--    d.DepartmentName,
+--    sub.SubjectName,
+--    e.ExamDate,
+--    r.MarksObtained,
+--    r.Grade
+--from tblResult r
+--join tblStudents s on r.StudentId = s.StudentId
+--join tblExam e on r.ExamId = e.ExamId
+--join tblSubjects sub on e.SubjectId = sub.SubjectId
+--join tblCourse c on sub.CourseId = c.CourseId
+--join tblDepartment d on c.DepartmentId = d.DepartmentId;
+
+---- Student Payments (with purpose and type)
+--select 
+--    s.StudentName,
+--    pt.PayType,
+--    pp.PaymentPurpose,
+--    p.Amount,
+--    p.DateOfPayment,
+--    p.Description
+--from tblPayment p
+--join tblStudents s on p.StudentId = s.StudentId
+--join tblPaymentType pt on p.PayTypeId = pt.PayTypeId
+--join tblPaymentPurpose pp on p.PaymentPurposeId = pp.PaymentPurposeId;
+
+
+---- Attendance Report (student, subject, course, department)
+
+--select 
+--    s.StudentName,
+--    sub.SubjectName,
+--    c.CourseName,
+--    d.DepartmentName,
+--    a.AttendanceDate,
+--    a.Status
+--from tblAttendance a
+--join tblStudents s on a.StudentId = s.StudentId
+--join tblSubjects sub on a.SubjectId = sub.SubjectId
+--join tblCourse c on sub.CourseId = c.CourseId
+--join tblDepartment d on c.DepartmentId = d.DepartmentId;
 
 
 
@@ -633,7 +638,7 @@ end
 -- 'ddd','dd','dd','123','1233','21333','224442','g@gmail.com'
 --@GurdianPhone
 
-exec sp_helptext spInsertAddress
+--exec sp_helptext spInsertAddress
 -- Procedure for tblAddress
 --create procedure spInsertAddress 
 --    @CareOf varchar(max) = null,
@@ -694,7 +699,7 @@ begin
     select scope_identity() as PhotoId;
 end
 
-select * from tblPhotos
+--select * from tblPhotos
 
 -- Procedure for tblCV
 create procedure spInsertCV
@@ -813,13 +818,13 @@ end
 -- Procedure for tblAttendance
 create procedure spInsertAttendance
     @StudentId int,
-    @SubjectId int,
+    @CourseId int,
     @AttendanceDate date,
     @Status varchar(max)
 as
 begin
-    insert into tblAttendance (StudentId, SubjectId, AttendanceDate, Status)
-    values (@StudentId, @SubjectId, @AttendanceDate, @Status);
+    insert into tblAttendance (StudentId, CourseId, AttendanceDate, Status)
+    values (@StudentId, @CourseId, @AttendanceDate, @Status);
 
     select scope_identity() as AttendanceId;
 end
@@ -996,21 +1001,21 @@ go
 
 -- 5. Get Student Attendance
 -- Procedure for retrieving student attendance with subject, course, department
-create procedure spGetStudentAttendance
+Create procedure spGetStudentAttendance
     @StudentId int
 as
 begin
     select 
         s.StudentName,
-        sub.SubjectName,
+        
         c.CourseName,
         d.DepartmentName,
         a.AttendanceDate,
         a.Status
     from tblAttendance a
     join tblStudents s on a.StudentId = s.StudentId
-    join tblSubjects sub on a.SubjectId = sub.SubjectId
-    join tblCourse c on sub.CourseId = c.CourseId
+    
+    join tblCourse c on a.CourseId = c.CourseId
     join tblDepartment d on c.DepartmentId = d.DepartmentId
     where s.StudentId = @StudentId;
 end;
@@ -1054,7 +1059,7 @@ begin
 end;
 go
 
-exec sp_helptext spGetStudentFullInfo
+--exec sp_helptext spGetStudentFullInfo
 --Get Full Staff Information
 -- Procedure for retrieving full staff info with all related details
 create procedure spGetStaffFullInfo 
@@ -1098,13 +1103,13 @@ end;
 go
 
 
--- test searches
-exec spGetStudentFullInfo @StudentId = 1;
-exec spGetStudentFullInfo @StudentName = 'Rahul';
+---- test searches
+--exec spGetStudentFullInfo @StudentId = 1;
+--exec spGetStudentFullInfo @StudentName = 'Rahul';
 
-exec spGetStaffFullInfo @StaffId = 2;
-exec spGetStaffFullInfo @StaffName = 'Banerjee';
---
+--exec spGetStaffFullInfo @StaffId = 2;
+--exec spGetStaffFullInfo @StaffName = 'Banerjee';
+----
 
 
 -- Get Gender, Get Designation, Get Department, get Hod, get course, get subject, get PaymentPurpose, get PaymentType 
@@ -1118,7 +1123,7 @@ as
 begin
     select GenderId, GenderName
     from tblGender;
-end
+end;
 go
 
 -- =========================
@@ -1200,10 +1205,10 @@ begin
     where 
         @SubjectId is null
         or sub.SubjectId = try_cast(@SubjectId as int);
-end
+end;
 
 
-select * from tblSubjects-- =========================
+--select * from tblSubjects-- =========================
 -- Get PaymentPurpose (tblPaymentPurpose)
 -- =========================
 create procedure spGetPaymentPurpose
@@ -1306,7 +1311,7 @@ begin
     where DepartmentName = @DepartmentName;
 end
 
-select * from tblDepartment
+--select * from tblDepartment
 
 
 -- =============================================================================
@@ -1339,9 +1344,9 @@ begin
     --join tblDepartment d on h.DepartmentId = d.DepartmentId
     --join tblStaff s on h.StaffId = s.StaffId
     --where h.DepartmentId = @DepartmentId;
-end
+end;
 
-select * from tblStaff
+--select * from tblStaff
 -- ===============================================================================
 
 
@@ -1399,7 +1404,7 @@ go
 
 
 -- Procedure to get full information of all students
-alter procedure spGetAllStudentInformation 
+create procedure spGetAllStudentInformation 
     @SearchTerm varchar(max) = null
 as
 begin
@@ -1482,7 +1487,7 @@ begin
         IFSC = @IFSC,
         AccountNumber = @AccountNumber
     where BankId = @BankId;
-end
+end;
 
 -- Procedure to update Address information
 create procedure spUpdateAddress
@@ -1508,7 +1513,7 @@ begin
         GuardianPhone = @GuardianPhone,
         GuardianEmail = @GuardianEmail
     where AddressId = @AddressId;
-end
+end;
 
 
 -- Procedure to update Photo binary data
@@ -1520,7 +1525,7 @@ begin
     update tblPhotos
     set Photo = @PhotoData
     where PhotoId = @PhotoId;
-end
+end;
 
 
 -- Procedure to update only CV binary data
@@ -1532,7 +1537,7 @@ begin
     update tblCV
     set CV = @CV
     where CVId = @CVId;
-end
+end;
 
 
 
@@ -1549,9 +1554,9 @@ begin
     join tblDepartment dp on st.DepartmentId = dp.DepartmentId
     where st.StaffName like '%' + @StaffName + '%'
     order by st.StaffName;
-end
+end;
 
-select * from tblStaff
+--select * from tblStaff
 
 
 -- Procedure to search Staff by StaffId and return full info including Photo and CV binary
@@ -1600,7 +1605,7 @@ go
 
 
 
-select * from tblStaff
+--select * from tblStaff
 
 
 -- Procedure to get AddressId, BankId, PhotoId, CVId by StaffId
@@ -1616,7 +1621,7 @@ begin
         st.CVId
     from tblStaff st
     where st.StaffId = @StaffId;
-end
+end;
 
 -- Procedure to get all Blood Groups
 create procedure spGetBloodGroups
@@ -1627,7 +1632,7 @@ begin
         BloodGroupName
     from tblBloodGroup
     order by BloodGroupName;
-end
+end;
 
 
 -- Procedure to get CourseId by CourseName
@@ -1643,7 +1648,7 @@ begin
     from tblCourse
     where CourseName like '%' + @CourseName + '%'
     order by CourseName;
-end
+end;
 
 -- Procedure to update Student basic information
 create procedure spUpdateStudent
@@ -1664,7 +1669,7 @@ begin
         Phone = @Phone,
         BloodGroup = @BloodGroup
     where StudentId = @StudentId;
-end
+end;
 
 -- Procedure to update only CourseId and AdmissionDate in Enrollment
 create procedure spUpdateEnrollment
@@ -1677,7 +1682,7 @@ begin
     set CourseId = @CourseId,
         AdmissionDate = @AdmissionDate
     where EnrollmentId = @EnrollmentId;
-end
+end;
 
 -- Procedure to search Student by name and return Id, Name, Enrolled Course, Guardian
 create procedure spSearchStudentBesicInfoByName
@@ -1695,12 +1700,12 @@ begin
     join tblAddress a on s.AddressId = a.AddressId
     where s.StudentName like '%' + @StudentName + '%'
     order by s.StudentName;
-end
+end;
 
 
 
 -- Procedure to get full Student information by Id (including Photo)
-alter procedure spGetStudentFullInformationById
+create procedure spGetStudentFullInformationById
     @StudentId int null 
 as
 begin
@@ -1734,7 +1739,7 @@ begin
     join tblDepartment d on c.DepartmentId = d.DepartmentId
     join tblPhotos ph on s.PhotoId = ph.PhotoId
     where s.StudentId = @StudentId;
-end
+end;
 
 
 -- Procedure to get Student-related IDs by StudentId
@@ -1751,7 +1756,7 @@ begin
     from tblStudents s
     left join tblEnrollment e on s.StudentId = e.StudentId
     where s.StudentId = @StudentId;
-end
+end;
 
 
 -- Procedure to get Subjects by CourseId
@@ -1772,7 +1777,7 @@ begin
     join tblDepartment d on c.DepartmentId = d.DepartmentId
     where sub.CourseId = @CourseId
     order by sub.SubjectName;
-end
+end;
 
 
 
@@ -1804,7 +1809,7 @@ begin
     where e.CourseId = @CourseId
       and year(e.AdmissionDate) = @AdmissionYear
     order by s.StudentName;
-end
+end;
 
 -- Procedure to get distinct Admission Years from Enrollment
 create procedure spGetAdmissionYears
@@ -1813,7 +1818,7 @@ begin
     select distinct year(AdmissionDate) as AdmissionYear
     from tblEnrollment
     order by AdmissionYear desc;
-end
+end;
 
 
 ---- Procedure to check total attendance count for a subject on a given date
@@ -1832,7 +1837,7 @@ end
 -- Mark Attendance With checkpint
 create procedure spAddAttendance
     @StudentId int,
-    @SubjectId int,
+    @CourseId int,
     @AttendanceDate date,
     @Status varchar(20)
 as
@@ -1843,7 +1848,7 @@ begin
         select 1 
         from tblAttendance
         where StudentId = @StudentId
-          and SubjectId = @SubjectId
+          and CourseId = @CourseId
           and AttendanceDate = @AttendanceDate
     )
     begin
@@ -1852,8 +1857,8 @@ begin
         return;
     end
 
-    insert into tblAttendance (StudentId, SubjectId, AttendanceDate, Status)
-    values (@StudentId, @SubjectId, @AttendanceDate, @Status);
+    insert into tblAttendance (StudentId, CourseId, AttendanceDate, Status)
+    values (@StudentId, @CourseId, @AttendanceDate, @Status);
 
     -- Return success message
     select 'Attendance successfully added.' as Message;
@@ -1877,7 +1882,7 @@ as
 begin
     insert into tblCourse (CourseName, Duration, DepartmentId)
     values (@CourseName, @Duration, @DepartmentId);
-end
+end;
 
 
 -- Procedure to get all Staffs with details
@@ -1912,7 +1917,7 @@ begin
     join tblDepartment dept on st.DepartmentId = dept.DepartmentId
     join tblBank b on st.BankId = b.BankId
     join tblAddress addr on st.AddressId = addr.AddressId;
-end
+end;
 
 
 -- Procedure to add a new Subject if not already exists
@@ -1940,7 +1945,7 @@ begin
     values (@SubjectName, @CourseId, @StaffId);
 
     select 'Subject successfully added.' as Message;
-end
+end;
 
 -- Procedure to get Students with combined name and CareOf, plus DepartmentId
 -- Procedure to get Students with combined name and CareOf, plus CourseId
@@ -1957,13 +1962,13 @@ begin
     join tblEnrollment e on s.StudentId = e.StudentId
     join tblCourse c on e.CourseId = c.CourseId
     where (@CourseId is null or c.CourseId = @CourseId);
-end
+end;
 
 
 
 
-select * from tblSubjects
-select * from tblStaff
+--select * from tblSubjects
+--select * from tblStaff
 
 
 
@@ -1979,14 +1984,14 @@ as
 begin
     insert into tblPayment (StudentId, PayTypeId, Amount, PaymentPurposeId, DateOfPayment, Description)
     values (@StudentId, @PayTypeId, @Amount, @PaymentPurposeId, @DateOfPayment, @Description);
-end
+end;
 
 
 
-select * from tblPayment
+--select * from tblPayment
 
 
-exec sp_helptext spGetStudentBesicssByCourse
+--exec sp_helptext spGetStudentBesicssByCourse
 
 
 
@@ -2038,8 +2043,8 @@ begin
             sum(case when a.Status = 0 then 1 else 0 end) as AbsentCount,
             count(*) as TotalClasses
         from tblAttendance a
-        inner join tblSubjects sub on a.SubjectId = sub.SubjectId
-        inner join tblCourse c on sub.CourseId = c.CourseId
+        
+        inner join tblCourse c on a.CourseId = c.CourseId
         where a.AttendanceDate between @fromDate and @toDate
           and (@courseId is null or c.CourseId = @courseId)
         group by a.StudentId
@@ -2059,6 +2064,73 @@ begin
     order by s.StudentName;
 end
 
+
+
+
+Create procedure spGetAttendanceReport
+    @filterType varchar(20),   -- 'today', 'month', 'range'
+    @startDate date = null,
+    @endDate date = null,
+    @courseId int = null       -- optional filter
+as
+begin
+    declare @fromDate date, @toDate date;
+
+    if @filterType = 'today'
+    begin
+        set @fromDate = cast(getdate() as date);
+        set @toDate = cast(getdate() as date);
+    end
+    else if @filterType = 'this month'
+    begin
+        set @fromDate = datefromparts(year(getdate()), month(getdate()), 1);
+        set @toDate = eomonth(getdate());
+    end
+    else if @filterType = 'date range'
+    begin
+        set @fromDate = @startDate;
+        set @toDate = @endDate;
+    end
+
+    ;with ActiveStudents as (
+        select 
+            e.StudentId,
+            s.StudentName,
+            e.CourseId,
+            c.CourseName,
+            e.AdmissionDate,
+            c.Duration
+        from tblEnrollment e
+        inner join tblStudents s on e.StudentId = s.StudentId
+        inner join tblCourse c on e.CourseId = c.CourseId
+        where (@courseId is null or c.CourseId = @courseId)
+        and dateadd(month, try_cast(c.Duration as int), e.AdmissionDate) >= @toDate
+    ),
+    AttendanceSummary as (
+        select 
+            a.StudentId,
+            sum(case when a.Status = 1 then 1 else 0 end) as PresentCount,
+            sum(case when a.Status = 0 then 1 else 0 end) as AbsentCount,
+            count(*) as TotalClasses
+        from tblAttendance a
+        inner join tblCourse c on a.CourseId = c.CourseId
+        where a.AttendanceDate between @fromDate and @toDate
+          and (@courseId is null or c.CourseId = @courseId)
+        group by a.StudentId
+    )
+    select 
+        s.StudentName,
+        s.CourseName,
+        isnull(a.PresentCount,0) as PresentCount,
+        isnull(a.AbsentCount,0) as AbsentCount,
+        isnull(a.TotalClasses,0) as TotalClasses,
+        case when isnull(a.TotalClasses,0) = 0 then 0
+             else cast(isnull(a.PresentCount,0) * 100.0 / a.TotalClasses as decimal(5,2))
+        end as PresentPercentage
+    from ActiveStudents s
+    left join AttendanceSummary a on s.StudentId = a.StudentId
+    order by s.StudentName;
+end;
 
 
 -- Procedure to get student details by StudentId
@@ -2085,7 +2157,7 @@ begin
     left join tblPayment pay on s.StudentId = pay.StudentId
     where s.StudentId = @StudentId
     group by s.StudentId, s.StudentName, addr.CareOf, c.CourseName, d.DepartmentName, e.AdmissionDate, c.Duration, p.Photo;
-end
+end;
 
 
 -- Procedure to get Payment History for a Student
@@ -2152,7 +2224,7 @@ begin
         Duration = @Duration,
         DepartmentId = @DepartmentId
     where CourseId = @CourseId;
-end
+end;
 
 
 -- Procedure to edit Subject details
@@ -2168,7 +2240,7 @@ begin
         CourseId = @CourseId,
         StaffId = @StaffId
     where SubjectId = @SubjectId;
-end
+end;
 
 
 
@@ -2224,7 +2296,7 @@ begin
         insert into tblPaymentType (PayType)
         values (@PayType);
     end
-end
+end;
 
 -- Get All Status
 create procedure spGetAllStaffStatus
@@ -2257,87 +2329,87 @@ begin
 end;
 go
 
-
-
-
-
-
-select * from tblCourse
-select * from tblAttendance
-select * from tblEnrollment
-select * from tblPayment
-select * from tblStudents
-select * from tblStaff
-
-
-exec spGetAttendanceReport 
-    @filterType = 'this month',
-    @startDate = null,
-    @endDate = null,
-    @courseId = null;
-
-    update tblCourse set Duration = 3 where Duration = '3 years';
-
-    update tblAttendance set Status = 0 where Status = 'Absent';
-
-
-
-
---========================================================================
--- AIO StudentInsattion create procedure spInsertStudent   (No Need)
-    create procedure spInsertStudent
-    @StudentName varchar(max),
-    @DateOfBirth date = null,
-    @GenderId int,
-    @Email varchar(max) = null,
-    @Phone varchar(max) = null,
-    @CareOf varchar(max) = null,
-    @Village varchar(max) = null,
-    @Post varchar(max) = null,
-    @Pin varchar(max) = null,
-    @Aadhaar varchar(max) = null,
-    @PhoneNumber varchar(max) = null,
-    @GuardianPhone varchar(20) = null,
-    @GuardianEmail varchar(50) = null,
-    @Photo varbinary(max) = null,
-    @CourseId int,
-    @AdmissionDate date
-as
-begin
-    set nocount on;
-
-    -- Insert Address first
-    insert into tblAddress (CareOf, Village, Post, Pin, Aadhaar, PhoneNumber, GuardianPhone, GuardianEmail)
-    values (@CareOf, @Village, @Post, @Pin, @Aadhaar, @PhoneNumber, @GuardianPhone, @GuardianEmail);
-
-    declare @AddressId int = scope_identity();
-
-    -- Insert Photo
-    insert into tblPhotos (Photo)
-    values (@Photo);
-
-    declare @PhotoId int = scope_identity();
-
-    -- Insert Student
-    insert into tblStudents (StudentName, DateOfBirth, GenderId, Email, Phone, AddressId, PhotoId)
-    values (@StudentName, @DateOfBirth, @GenderId, @Email, @Phone, @AddressId, @PhotoId);
-
-    declare @StudentId int = scope_identity();
-
-    -- Insert Enrollment
-    insert into tblEnrollment (StudentId, CourseId, AdmissionDate)
-    values (@StudentId, @CourseId, @AdmissionDate);
-
-    -- Return StudentId
-    select @StudentId as StudentId;
-end
---=====================================================================
-
- alter proc spGetAllStaffSearchDetailsByName 'd'
+Create proc spGetAllStaffSearchDetailsByName
  @StaffName varchar(max)
  as
  begin
  select tblStaff.StaffId,tblStaff.StaffName,tblDepartment.DepartmentName 
  from tblStaff join tblDepartment on tblStaff.DepartmentId=tblDepartment.DepartmentId
  where tblStaff.StaffName like '%'+@StaffName+'%'
- end
+ end;
+
+
+
+
+--select * from tblCourse
+--select * from tblAttendance
+--select * from tblEnrollment
+--select * from tblPayment
+--select * from tblStudents
+--select * from tblStaff
+
+
+--exec spGetAttendanceReport 
+--    @filterType = 'this month',
+--    @startDate = null,
+--    @endDate = null,
+--    @courseId = null;
+
+--    update tblCourse set Duration = 3 where Duration = '3 years';
+
+--    update tblAttendance set Status = 0 where Status = 'Absent';
+
+
+
+
+--========================================================================
+-- AIO StudentInsattion create procedure spInsertStudent   (No Need)
+--    create procedure spInsertStudent
+--    @StudentName varchar(max),
+--    @DateOfBirth date = null,
+--    @GenderId int,
+--    @Email varchar(max) = null,
+--    @Phone varchar(max) = null,
+--    @CareOf varchar(max) = null,
+--    @Village varchar(max) = null,
+--    @Post varchar(max) = null,
+--    @Pin varchar(max) = null,
+--    @Aadhaar varchar(max) = null,
+--    @PhoneNumber varchar(max) = null,
+--    @GuardianPhone varchar(20) = null,
+--    @GuardianEmail varchar(50) = null,
+--    @Photo varbinary(max) = null,
+--    @CourseId int,
+--    @AdmissionDate date
+--as
+--begin
+--    set nocount on;
+
+--    -- Insert Address first
+--    insert into tblAddress (CareOf, Village, Post, Pin, Aadhaar, PhoneNumber, GuardianPhone, GuardianEmail)
+--    values (@CareOf, @Village, @Post, @Pin, @Aadhaar, @PhoneNumber, @GuardianPhone, @GuardianEmail);
+
+--    declare @AddressId int = scope_identity();
+
+--    -- Insert Photo
+--    insert into tblPhotos (Photo)
+--    values (@Photo);
+
+--    declare @PhotoId int = scope_identity();
+
+--    -- Insert Student
+--    insert into tblStudents (StudentName, DateOfBirth, GenderId, Email, Phone, AddressId, PhotoId)
+--    values (@StudentName, @DateOfBirth, @GenderId, @Email, @Phone, @AddressId, @PhotoId);
+
+--    declare @StudentId int = scope_identity();
+
+--    -- Insert Enrollment
+--    insert into tblEnrollment (StudentId, CourseId, AdmissionDate)
+--    values (@StudentId, @CourseId, @AdmissionDate);
+
+--    -- Return StudentId
+--    select @StudentId as StudentId;
+--end
+--=====================================================================
+
+ 
