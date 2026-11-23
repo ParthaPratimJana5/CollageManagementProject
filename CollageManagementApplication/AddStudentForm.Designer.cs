@@ -245,6 +245,7 @@
             this.txtStudentId.ReadOnly = true;
             this.txtStudentId.Size = new System.Drawing.Size(246, 24);
             this.txtStudentId.TabIndex = 2;
+            this.txtStudentId.Visible = false;
             // 
             // label26
             // 
@@ -365,6 +366,7 @@
             this.label3.Size = new System.Drawing.Size(96, 24);
             this.label3.TabIndex = 1;
             this.label3.Text = "Student ID";
+            this.label3.Visible = false;
             // 
             // label4
             // 
@@ -537,6 +539,7 @@
             // 
             this.txtUrl.Location = new System.Drawing.Point(21, 40);
             this.txtUrl.Name = "txtUrl";
+            this.txtUrl.ReadOnly = true;
             this.txtUrl.Size = new System.Drawing.Size(192, 20);
             this.txtUrl.TabIndex = 3;
             // 

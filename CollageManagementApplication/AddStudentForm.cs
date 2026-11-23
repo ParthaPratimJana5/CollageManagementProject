@@ -412,12 +412,12 @@ namespace CollageManagementApplication
             //}
 
 
-            //// 14. Student Image
-            //if (pictureBoxAddStudent.Image == null)
-            //{
-            //    // Focus the browse button instead if pictureBox cannot receive focus cleanly
-            //    SetValidationError(pictureBoxAddStudent, "Please upload a student photo.");
-            //}
+            // 14. Student Image
+            if (pictureBoxAddStudent.Image == null)
+            {
+                // Focus the browse button instead if pictureBox cannot receive focus cleanly
+                SetValidationError(pictureBoxAddStudent, "Please upload a student photo.");
+            }
 
             // 15. Course Dropdown
             if (cmbCourse.SelectedIndex <= -1 || cmbCourse.Text == "SelectCourse")

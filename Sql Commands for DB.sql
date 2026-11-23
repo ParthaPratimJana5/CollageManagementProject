@@ -1998,8 +1998,10 @@ end;
 
 -- Attendance Filter
 
+
+
 create procedure spGetAttendanceReport
-    @filterType varchar(20),   -- 'today', 'month', 'range'
+    @filterType varchar(20),   -- 'today', 'this month', 'date range'
     @startDate date = null,
     @endDate date = null,
     @courseId int = null       -- optional filter
@@ -2027,84 +2029,20 @@ begin
         select 
             e.StudentId,
             s.StudentName,
+            a.CareOf as GuardianName,
             e.CourseId,
             c.CourseName,
             e.AdmissionDate,
+            -- Build session string: AdmissionYear - (AdmissionYear + Duration)
+            cast(year(e.AdmissionDate) as varchar(4)) + '-' +
+            cast(year(e.AdmissionDate) + try_cast(c.Duration as int) as varchar(4)) as Session,
             c.Duration
         from tblEnrollment e
         inner join tblStudents s on e.StudentId = s.StudentId
         inner join tblCourse c on e.CourseId = c.CourseId
+        inner join tblAddress a on s.AddressId = a.AddressId
         where (@courseId is null or c.CourseId = @courseId)
-    ),
-    AttendanceSummary as (
-        select 
-            a.StudentId,
-            sum(case when a.Status = 1 then 1 else 0 end) as PresentCount,
-            sum(case when a.Status = 0 then 1 else 0 end) as AbsentCount,
-            count(*) as TotalClasses
-        from tblAttendance a
-        
-        inner join tblCourse c on a.CourseId = c.CourseId
-        where a.AttendanceDate between @fromDate and @toDate
-          and (@courseId is null or c.CourseId = @courseId)
-        group by a.StudentId
-    )
-    select 
-       
-        s.StudentName,
-        s.CourseName,
-        isnull(a.PresentCount,0) as PresentCount,
-        isnull(a.AbsentCount,0) as AbsentCount,
-        isnull(a.TotalClasses,0) as TotalClasses,
-        case when isnull(a.TotalClasses,0) = 0 then 0
-             else cast(isnull(a.PresentCount,0) * 100.0 / a.TotalClasses as decimal(5,2))
-        end as PresentPercentage
-    from ActiveStudents s
-    left join AttendanceSummary a on s.StudentId = a.StudentId
-    order by s.StudentName;
-end
-
-
-
-
-Create procedure spGetAttendanceReport
-    @filterType varchar(20),   -- 'today', 'month', 'range'
-    @startDate date = null,
-    @endDate date = null,
-    @courseId int = null       -- optional filter
-as
-begin
-    declare @fromDate date, @toDate date;
-
-    if @filterType = 'today'
-    begin
-        set @fromDate = cast(getdate() as date);
-        set @toDate = cast(getdate() as date);
-    end
-    else if @filterType = 'this month'
-    begin
-        set @fromDate = datefromparts(year(getdate()), month(getdate()), 1);
-        set @toDate = eomonth(getdate());
-    end
-    else if @filterType = 'date range'
-    begin
-        set @fromDate = @startDate;
-        set @toDate = @endDate;
-    end
-
-    ;with ActiveStudents as (
-        select 
-            e.StudentId,
-            s.StudentName,
-            e.CourseId,
-            c.CourseName,
-            e.AdmissionDate,
-            c.Duration
-        from tblEnrollment e
-        inner join tblStudents s on e.StudentId = s.StudentId
-        inner join tblCourse c on e.CourseId = c.CourseId
-        where (@courseId is null or c.CourseId = @courseId)
-        and dateadd(month, try_cast(c.Duration as int), e.AdmissionDate) >= @toDate
+          and dateadd(month, try_cast(c.Duration as int), e.AdmissionDate) >= @toDate
     ),
     AttendanceSummary as (
         select 
@@ -2119,11 +2057,14 @@ begin
         group by a.StudentId
     )
     select 
-        s.StudentName,
-        s.CourseName,
-        isnull(a.PresentCount,0) as PresentCount,
-        isnull(a.AbsentCount,0) as AbsentCount,
-        isnull(a.TotalClasses,0) as TotalClasses,
+        s.StudentId as Id,
+        s.StudentName as [Student Name],
+        s.GuardianName as [Guardian Name],
+        s.CourseName as Course,
+        s.Session,
+        isnull(a.PresentCount,0) as [Present Count],
+        isnull(a.AbsentCount,0) as [Absent Count],
+        isnull(a.TotalClasses,0) as [Total Classes],
         case when isnull(a.TotalClasses,0) = 0 then 0
              else cast(isnull(a.PresentCount,0) * 100.0 / a.TotalClasses as decimal(5,2))
         end as PresentPercentage
@@ -2131,8 +2072,12 @@ begin
     left join AttendanceSummary a on s.StudentId = a.StudentId
     order by s.StudentName;
 end;
+go
 
 
+
+
+select * from tblAddress
 -- Procedure to get student details by StudentId
 create procedure spGetStudentDetailsWithPaymentById 5
     @StudentId int

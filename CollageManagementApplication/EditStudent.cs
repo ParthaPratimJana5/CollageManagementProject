@@ -66,10 +66,11 @@ namespace CollageManagementApplication
         private void EditStudent_Load(object sender, EventArgs e)
         {
             LoadData();
+            txtStudentId.Clear();
         }
 
 
-        public void DataEntry()
+        public void  DataEntry()
         {
             Student student = new Student();
             string Genderid = student.GetGenderID(comboBoxGender.Text);
@@ -280,7 +281,7 @@ namespace CollageManagementApplication
             }
 
             // 4. Blood Group Dropdown
-            if (cmbBloodgroup.SelectedIndex <= 1 || cmbBloodgroup.Text == "Select Blood Group")
+            if (cmbBloodgroup.SelectedIndex <= -1 || cmbBloodgroup.Text == "Select Blood Group")
             {
                 SetValidationError(cmbBloodgroup, "Please select a valid blood group.");
             }

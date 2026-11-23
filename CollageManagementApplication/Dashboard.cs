@@ -190,6 +190,35 @@ namespace CollageManagementApplication
             else
                 dgvAttendanceReport.DataSource = attandance.GetAttendanceReport(cmbFilterType.Text, dtpStartDate.Value, dtpEndDate.Value, Convert.ToInt16(cmbCourse.SelectedValue));
 
+
+            //dgvAttendanceReport.RowsDefaultCellStyle.ForeColor = Color.Black;
+            //dgvAttendanceReport.RowsDefaultCellStyle.BackColor = Color.White;
+            //dgvAttendanceReport.AlternatingRowsDefaultCellStyle.BackColor= Color.HotPink;
+            //dgvAttendanceReport.AlternatingRowsDefaultCellStyle.ForeColor= Color.Black;
+
+            // Header
+            dgvAttendanceReport.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(26,155,255);
+            dgvAttendanceReport.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            dgvAttendanceReport.ColumnHeadersDefaultCellStyle.Font =new Font("Segoe UI", 10, FontStyle.Bold);
+
+            // First, third, fifth... rows
+            dgvAttendanceReport.RowsDefaultCellStyle.BackColor = Color.White;
+            dgvAttendanceReport.RowsDefaultCellStyle.ForeColor = Color.Black;
+
+            // Second, fourth, sixth... rows
+            dgvAttendanceReport.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(216,237,253);
+            dgvAttendanceReport.AlternatingRowsDefaultCellStyle.ForeColor = Color.Black;
+
+            // Remove default borders
+            dgvAttendanceReport.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+
+            // Row height
+            dgvAttendanceReport.RowTemplate.Height = 35;
+
+            // Disable automatic resizing
+            //dgvAttendanceReport.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+
+            dgvAttendanceReport.EnableHeadersVisualStyles = false;
         }
 
         private void btnAddCourse_Click(object sender, EventArgs e)

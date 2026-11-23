@@ -98,7 +98,7 @@ namespace LogicLayer
                 SqlCommand cmd = new SqlCommand("spUpdatePhoto", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@PhotoId",PhotoID);
-                cmd.Parameters.AddWithValue("@Photo", Photobyte);
+                cmd.Parameters.AddWithValue("@PhotoData", Photobyte);
 
                 conn.Open();
                 cmd.ExecuteScalar();

@@ -30,6 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
             this.txtbDateTime = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -64,6 +65,8 @@
             this.tblCourseTableAdapter = new CollageManagementApplication.dbCollageManagementSyatemDataSetTableAdapters.tblCourseTableAdapter();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -84,7 +87,7 @@
             this.panel1.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1051, 61);
+            this.panel1.Size = new System.Drawing.Size(1138, 61);
             this.panel1.TabIndex = 0;
             // 
             // txtbDateTime
@@ -105,7 +108,7 @@
             this.label1.Font = new System.Drawing.Font("Arial Rounded MT Bold", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(12, 18);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(122, 24);
+            this.label1.Size = new System.Drawing.Size(159, 32);
             this.label1.TabIndex = 1;
             this.label1.Text = "Dashboard";
             // 
@@ -117,7 +120,7 @@
             this.panel2.Controls.Add(this.label4);
             this.panel2.Location = new System.Drawing.Point(147, 79);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(237, 131);
+            this.panel2.Size = new System.Drawing.Size(237, 113);
             this.panel2.TabIndex = 1;
             // 
             // panel9
@@ -134,7 +137,7 @@
             this.txtTotalStudent.BackColor = System.Drawing.Color.WhiteSmoke;
             this.txtTotalStudent.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtTotalStudent.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTotalStudent.Location = new System.Drawing.Point(68, 70);
+            this.txtTotalStudent.Location = new System.Drawing.Point(51, 49);
             this.txtTotalStudent.Multiline = true;
             this.txtTotalStudent.Name = "txtTotalStudent";
             this.txtTotalStudent.ReadOnly = true;
@@ -149,7 +152,7 @@
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(42, 18);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(157, 25);
+            this.label4.Size = new System.Drawing.Size(197, 31);
             this.label4.TabIndex = 0;
             this.label4.Text = "Total Students ";
             // 
@@ -161,7 +164,7 @@
             this.panel3.Controls.Add(this.label6);
             this.panel3.Location = new System.Drawing.Point(409, 79);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(237, 131);
+            this.panel3.Size = new System.Drawing.Size(237, 113);
             this.panel3.TabIndex = 1;
             // 
             // panel10
@@ -178,7 +181,7 @@
             this.txtTotalFaculty.BackColor = System.Drawing.Color.WhiteSmoke;
             this.txtTotalFaculty.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtTotalFaculty.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTotalFaculty.Location = new System.Drawing.Point(66, 70);
+            this.txtTotalFaculty.Location = new System.Drawing.Point(66, 49);
             this.txtTotalFaculty.Multiline = true;
             this.txtTotalFaculty.Name = "txtTotalFaculty";
             this.txtTotalFaculty.ReadOnly = true;
@@ -190,9 +193,9 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F);
-            this.label6.Location = new System.Drawing.Point(77, 18);
+            this.label6.Location = new System.Drawing.Point(67, 18);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(136, 25);
+            this.label6.Size = new System.Drawing.Size(171, 31);
             this.label6.TabIndex = 0;
             this.label6.Text = "Total Faculty";
             // 
@@ -204,7 +207,7 @@
             this.panel4.Controls.Add(this.label9);
             this.panel4.Location = new System.Drawing.Point(671, 79);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(237, 131);
+            this.panel4.Size = new System.Drawing.Size(237, 113);
             this.panel4.TabIndex = 1;
             // 
             // panel11
@@ -221,7 +224,7 @@
             this.txtTotalCourse.BackColor = System.Drawing.Color.WhiteSmoke;
             this.txtTotalCourse.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtTotalCourse.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtTotalCourse.Location = new System.Drawing.Point(70, 70);
+            this.txtTotalCourse.Location = new System.Drawing.Point(70, 49);
             this.txtTotalCourse.Multiline = true;
             this.txtTotalCourse.Name = "txtTotalCourse";
             this.txtTotalCourse.ReadOnly = true;
@@ -235,7 +238,7 @@
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F);
             this.label9.Location = new System.Drawing.Point(65, 18);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(135, 25);
+            this.label9.Size = new System.Drawing.Size(170, 31);
             this.label9.TabIndex = 0;
             this.label9.Text = "Total Course";
             // 
@@ -248,7 +251,7 @@
             this.panel8.Controls.Add(this.btnAddStudent);
             this.panel8.Location = new System.Drawing.Point(0, 640);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(1051, 106);
+            this.panel8.Size = new System.Drawing.Size(1160, 144);
             this.panel8.TabIndex = 1;
             // 
             // btnAddCourse
@@ -321,9 +324,12 @@
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Silver;
             this.dgvAttendanceReport.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvAttendanceReport.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAttendanceReport.Location = new System.Drawing.Point(16, 285);
+            this.dgvAttendanceReport.Location = new System.Drawing.Point(35, 284);
             this.dgvAttendanceReport.Name = "dgvAttendanceReport";
-            this.dgvAttendanceReport.Size = new System.Drawing.Size(658, 333);
+            this.dgvAttendanceReport.RowHeadersWidth = 51;
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.dgvAttendanceReport.RowsDefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvAttendanceReport.Size = new System.Drawing.Size(989, 333);
             this.dgvAttendanceReport.TabIndex = 2;
             // 
             // cmbFilterType
@@ -378,7 +384,7 @@
             this.lblCourse.AutoSize = true;
             this.lblCourse.Location = new System.Drawing.Point(695, 250);
             this.lblCourse.Name = "lblCourse";
-            this.lblCourse.Size = new System.Drawing.Size(40, 13);
+            this.lblCourse.Size = new System.Drawing.Size(46, 15);
             this.lblCourse.TabIndex = 6;
             this.lblCourse.Text = "Course";
             // 
@@ -387,7 +393,7 @@
             this.lblFrom.AutoSize = true;
             this.lblFrom.Location = new System.Drawing.Point(253, 246);
             this.lblFrom.Name = "lblFrom";
-            this.lblFrom.Size = new System.Drawing.Size(30, 13);
+            this.lblFrom.Size = new System.Drawing.Size(36, 15);
             this.lblFrom.TabIndex = 6;
             this.lblFrom.Text = "From";
             // 
@@ -396,7 +402,7 @@
             this.lblTo.AutoSize = true;
             this.lblTo.Location = new System.Drawing.Point(453, 249);
             this.lblTo.Name = "lblTo";
-            this.lblTo.Size = new System.Drawing.Size(16, 13);
+            this.lblTo.Size = new System.Drawing.Size(17, 15);
             this.lblTo.TabIndex = 6;
             this.lblTo.Text = "to";
             // 
@@ -420,18 +426,39 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label2.ForeColor = System.Drawing.Color.Red;
-            this.label2.Location = new System.Drawing.Point(13, 621);
+            this.label2.Location = new System.Drawing.Point(110, 620);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(246, 17);
+            this.label2.Size = new System.Drawing.Size(293, 20);
             this.label2.TabIndex = 14;
             this.label2.Text = "*Only Active Students are Listed Here";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(0, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(41, 15);
+            this.label3.TabIndex = 15;
+            this.label3.Text = "label3";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(404, 205);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(281, 36);
+            this.label5.TabIndex = 16;
+            this.label5.Text = "Attendance Report";
             // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1051, 758);
+            this.ClientSize = new System.Drawing.Size(1138, 776);
+            this.Controls.Add(this.label5);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.lblTo);
             this.Controls.Add(this.lblFrom);
@@ -508,5 +535,7 @@
         private dbCollageManagementSyatemDataSetTableAdapters.tblCourseTableAdapter tblCourseTableAdapter;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label5;
     }
 }
