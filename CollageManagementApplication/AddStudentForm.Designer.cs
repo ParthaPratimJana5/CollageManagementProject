@@ -94,7 +94,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(899, 50);
+            this.panel1.Size = new System.Drawing.Size(1051, 50);
             this.panel1.TabIndex = 0;
             // 
             // label1
@@ -134,7 +134,7 @@
             this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.label3);
             this.panel2.Controls.Add(this.label4);
-            this.panel2.Location = new System.Drawing.Point(7, 56);
+            this.panel2.Location = new System.Drawing.Point(57, 63);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(423, 595);
             this.panel2.TabIndex = 1;
@@ -383,7 +383,7 @@
             // 
             this.btnSave.BackColor = System.Drawing.Color.Gainsboro;
             this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSave.Location = new System.Drawing.Point(663, 658);
+            this.btnSave.Location = new System.Drawing.Point(772, 665);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(175, 33);
             this.btnSave.TabIndex = 17;
@@ -401,7 +401,7 @@
             this.panel3.Controls.Add(this.label13);
             this.panel3.Controls.Add(this.label11);
             this.panel3.Controls.Add(this.label2);
-            this.panel3.Location = new System.Drawing.Point(438, 56);
+            this.panel3.Location = new System.Drawing.Point(547, 63);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(445, 261);
             this.panel3.TabIndex = 1;
@@ -483,7 +483,7 @@
             // 
             this.btnReset.BackColor = System.Drawing.Color.Gainsboro;
             this.btnReset.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnReset.Location = new System.Drawing.Point(459, 658);
+            this.btnReset.Location = new System.Drawing.Point(568, 665);
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(175, 33);
             this.btnReset.TabIndex = 2;
@@ -521,7 +521,7 @@
             this.panel6.Controls.Add(this.txtUrl);
             this.panel6.Controls.Add(this.btnBrowseImage);
             this.panel6.Controls.Add(this.label22);
-            this.panel6.Location = new System.Drawing.Point(438, 325);
+            this.panel6.Location = new System.Drawing.Point(547, 332);
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(443, 123);
             this.panel6.TabIndex = 4;
@@ -602,7 +602,7 @@
             this.panel4.Controls.Add(this.dtpAdmission);
             this.panel4.Controls.Add(this.label18);
             this.panel4.Controls.Add(this.label16);
-            this.panel4.Location = new System.Drawing.Point(438, 454);
+            this.panel4.Location = new System.Drawing.Point(547, 461);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(445, 157);
             this.panel4.TabIndex = 3;
@@ -618,13 +618,13 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ClientSize = new System.Drawing.Size(899, 742);
+            this.ClientSize = new System.Drawing.Size(1051, 758);
             this.Controls.Add(this.panel6);
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.btnReset);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
-            this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.MaximizeBox = false;
             this.Name = "AddStudentForm";

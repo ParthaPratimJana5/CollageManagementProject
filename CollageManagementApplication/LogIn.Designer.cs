@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.LeftSideBluePanel = new System.Windows.Forms.Panel();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -38,13 +39,15 @@
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.txtbUsername = new System.Windows.Forms.TextBox();
+            this.txtUsername = new System.Windows.Forms.TextBox();
             this.label9 = new System.Windows.Forms.Label();
-            this.txtbPassword = new System.Windows.Forms.TextBox();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
-            this.label10 = new System.Windows.Forms.Label();
+            this.txtPassword = new System.Windows.Forms.TextBox();
             this.btnLogin = new System.Windows.Forms.Button();
+            this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
+            this.lblForrgot = new System.Windows.Forms.Label();
+            this.lblSignUp = new System.Windows.Forms.Label();
             this.LeftSideBluePanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
             this.SuspendLayout();
             // 
             // LeftSideBluePanel
@@ -136,6 +139,7 @@
             this.label6.Size = new System.Drawing.Size(272, 39);
             this.label6.TabIndex = 1;
             this.label6.Text = "Welcome Back!";
+            this.label6.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.label6_MouseDoubleClick);
             // 
             // label7
             // 
@@ -159,14 +163,14 @@
             this.label8.TabIndex = 1;
             this.label8.Text = "Username";
             // 
-            // txtbUsername
+            // txtUsername
             // 
-            this.txtbUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtbUsername.Location = new System.Drawing.Point(323, 263);
-            this.txtbUsername.Multiline = true;
-            this.txtbUsername.Name = "txtbUsername";
-            this.txtbUsername.Size = new System.Drawing.Size(335, 34);
-            this.txtbUsername.TabIndex = 0;
+            this.txtUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtUsername.Location = new System.Drawing.Point(323, 263);
+            this.txtUsername.Multiline = true;
+            this.txtUsername.Name = "txtUsername";
+            this.txtUsername.Size = new System.Drawing.Size(335, 34);
+            this.txtUsername.TabIndex = 0;
             // 
             // label9
             // 
@@ -179,38 +183,15 @@
             this.label9.TabIndex = 1;
             this.label9.Text = "Password";
             // 
-            // txtbPassword
+            // txtPassword
             // 
-            this.txtbPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtbPassword.Location = new System.Drawing.Point(323, 354);
-            this.txtbPassword.Multiline = true;
-            this.txtbPassword.Name = "txtbPassword";
-            this.txtbPassword.Size = new System.Drawing.Size(335, 34);
-            this.txtbPassword.TabIndex = 0;
-            // 
-            // checkBox1
-            // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBox1.Location = new System.Drawing.Point(325, 406);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(133, 24);
-            this.checkBox1.TabIndex = 3;
-            this.checkBox1.Text = "Remember Me";
-            this.checkBox1.UseVisualStyleBackColor = true;
-            this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.ForeColor = System.Drawing.SystemColors.HotTrack;
-            this.label10.Location = new System.Drawing.Point(505, 406);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(153, 18);
-            this.label10.TabIndex = 1;
-            this.label10.Text = "Forgot Password?";
-            this.label10.Click += new System.EventHandler(this.label10_Click);
+            this.txtPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPassword.Location = new System.Drawing.Point(323, 354);
+            this.txtPassword.Multiline = true;
+            this.txtPassword.Name = "txtPassword";
+            this.txtPassword.PasswordChar = '*';
+            this.txtPassword.Size = new System.Drawing.Size(335, 34);
+            this.txtPassword.TabIndex = 0;
             // 
             // btnLogin
             // 
@@ -228,18 +209,49 @@
             this.btnLogin.UseVisualStyleBackColor = false;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
+            // errorProvider1
+            // 
+            this.errorProvider1.BlinkStyle = System.Windows.Forms.ErrorBlinkStyle.NeverBlink;
+            this.errorProvider1.ContainerControl = this;
+            // 
+            // lblForrgot
+            // 
+            this.lblForrgot.AutoSize = true;
+            this.lblForrgot.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblForrgot.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblForrgot.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.lblForrgot.Location = new System.Drawing.Point(505, 410);
+            this.lblForrgot.Name = "lblForrgot";
+            this.lblForrgot.Size = new System.Drawing.Size(153, 18);
+            this.lblForrgot.TabIndex = 9;
+            this.lblForrgot.Text = "Forgot Password?";
+            this.lblForrgot.MouseClick += new System.Windows.Forms.MouseEventHandler(this.lblForrgot_MouseClick);
+            // 
+            // lblSignUp
+            // 
+            this.lblSignUp.AutoSize = true;
+            this.lblSignUp.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblSignUp.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSignUp.ForeColor = System.Drawing.SystemColors.HotTrack;
+            this.lblSignUp.Location = new System.Drawing.Point(330, 410);
+            this.lblSignUp.Name = "lblSignUp";
+            this.lblSignUp.Size = new System.Drawing.Size(65, 18);
+            this.lblSignUp.TabIndex = 9;
+            this.lblSignUp.Text = "SignUp";
+            this.lblSignUp.Click += new System.EventHandler(this.label10_Click_1);
+            // 
             // Login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ButtonHighlight;
             this.ClientSize = new System.Drawing.Size(699, 637);
+            this.Controls.Add(this.lblSignUp);
+            this.Controls.Add(this.lblForrgot);
             this.Controls.Add(this.btnLogin);
-            this.Controls.Add(this.checkBox1);
-            this.Controls.Add(this.txtbPassword);
-            this.Controls.Add(this.label10);
+            this.Controls.Add(this.txtPassword);
             this.Controls.Add(this.label9);
-            this.Controls.Add(this.txtbUsername);
+            this.Controls.Add(this.txtUsername);
             this.Controls.Add(this.label8);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.label6);
@@ -252,6 +264,7 @@
             this.Load += new System.EventHandler(this.Login_Load);
             this.LeftSideBluePanel.ResumeLayout(false);
             this.LeftSideBluePanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -269,12 +282,13 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.TextBox txtbUsername;
+        private System.Windows.Forms.TextBox txtUsername;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.TextBox txtbPassword;
-        private System.Windows.Forms.CheckBox checkBox1;
-        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Button btnLogin;
+        private System.Windows.Forms.ErrorProvider errorProvider1;
+        private System.Windows.Forms.Label lblForrgot;
+        private System.Windows.Forms.Label lblSignUp;
     }
 }
 

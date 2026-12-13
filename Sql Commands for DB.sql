@@ -13,6 +13,17 @@ create table tblGender (
     GenderName varchar(max) not null
 );
 
+-- ==========================
+-- user tablle
+-- ==========================
+create table tblUsers
+(
+    UserId int primary key identity(1,1),
+    Name varchar(100) not null,
+    UserName varchar(50) not null unique,
+    Password varchar(100) not null
+);
+
 -- =========================
 -- designation table
 -- =========================
@@ -178,26 +189,26 @@ create table tblAttendance (
 );
 
 
--- =========================
--- exam table
--- =========================
-create table tblExam (
-    ExamId int primary key identity(1,1),
-    ExamDate date not null,
-    SubjectId int not null foreign key references tblSubjects(SubjectId),
-    TotalMarks int not null
-);
+---- =========================
+---- exam table
+---- =========================
+--create table tblExam (
+--    ExamId int primary key identity(1,1),
+--    ExamDate date not null,
+--    SubjectId int not null foreign key references tblSubjects(SubjectId),
+--    TotalMarks int not null
+--);
 
--- =========================
--- result table
--- =========================
-create table tblResult (
-    ResultId int primary key identity(1,1),
-    StudentId int not null foreign key references tblStudents(StudentId),
-    ExamId int not null foreign key references tblExam(ExamId),
-    MarksObtained int not null,
-    Grade varchar(max) not null
-);
+---- =========================
+---- result table
+---- =========================
+--create table tblResult (
+--    ResultId int primary key identity(1,1),
+--    StudentId int not null foreign key references tblStudents(StudentId),
+--    ExamId int not null foreign key references tblExam(ExamId),
+--    MarksObtained int not null,
+--    Grade varchar(max) not null
+--);
 
 -- =========================
 -- payment purpose table
@@ -2283,8 +2294,93 @@ Create proc spGetAllStaffSearchDetailsByName
  where tblStaff.StaffName like '%'+@StaffName+'%'
  end;
 
+ --  sp to Signup
 
+ create procedure spSignUp
+    @Name varchar(100),
+    @UserName varchar(50),
+    @Password varchar(100)
+as
+begin
+    set nocount on;
 
+    if exists
+    (
+        select 1
+        from tblUsers
+        where UserName = @UserName
+    )
+    begin
+        select 'Username already exists.' as Message;
+        return;
+    end
+
+    insert into tblUsers
+    (
+        Name,
+        UserName,
+        Password
+    )
+    values
+    (
+        @Name,
+        @UserName,
+        @Password
+    );
+
+    select 'Account created successfully.' as Message;
+end;
+go
+
+-- Sp to signin
+alter procedure spSignIn
+    @UserName varchar(50),
+    @Password varchar(100)
+as
+begin
+    set nocount on;
+
+    if exists
+    (
+        select 1
+        from tblUsers
+        where UserName = @UserName
+        and Password = @Password
+    )
+        select 'Success';
+    else
+        select 'Invalid Username or Password';
+end;
+go
+
+-- sp to For Forgot Password
+
+create procedure spResetPassword
+    @UserName varchar(50),
+    @NewPassword varchar(100)
+as
+begin
+    set nocount on;
+
+    if exists
+    (
+        select 1
+        from tblUsers
+        where UserName = @UserName
+    )
+    begin
+        update tblUsers
+        set Password = @NewPassword
+        where UserName = @UserName;
+
+        select 'Password reset successfully.' as Message;
+    end
+    else
+    begin
+        select 'Username not found.' as Message;
+    end
+end;
+go
 
 --select * from tblCourse
 --select * from tblAttendance
@@ -2292,6 +2388,7 @@ Create proc spGetAllStaffSearchDetailsByName
 --select * from tblPayment
 --select * from tblStudents
 --select * from tblStaff
+select * from  tblUsers
 
 
 --exec spGetAttendanceReport 
